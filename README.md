@@ -316,3 +316,89 @@ The supplied credentials are for local demonstration only.
 Deployment and application testing evidence is available
 in the screenshots directory.
 
+
+---
+
+# Q2 Implementation — Monitoring and Alerting
+
+## Monitoring Stack
+
+- Prometheus
+- Grafana
+- Node.js prom-client
+- Kubernetes cAdvisor
+
+## Deployment Instructions
+
+    kubectl apply -f prometheus/configmap.yaml
+    kubectl apply -f prometheus/rbac.yaml
+    kubectl apply -f prometheus/deployment.yaml
+    kubectl apply -f grafana/deployment.yaml
+
+## Monitoring URLs
+
+Prometheus:
+
+    kubectl port-forward svc/prometheus 9090:9090 -n bookstore
+
+http://localhost:9090
+
+Grafana:
+
+    kubectl port-forward svc/grafana 3001:3000 -n bookstore
+
+http://localhost:3001
+
+## Prometheus Targets
+
+- bookstore-backend
+- kubernetes-cadvisor
+
+## Grafana Data Source
+
+http://prometheus.bookstore.svc.cluster.local:9090
+
+## Dashboard
+
+Dashboard name: Online Bookstore Monitoring
+
+Panels:
+- HTTP Request Rate
+- HTTP Requests by Status Code
+- Backend CPU Usage
+- Backend Scrape Availability
+
+The availability panel uses the Prometheus up metric.
+It measures scrape availability rather than Kubernetes
+Pod readiness from kube-state-metrics.
+
+The exported dashboard is available in grafana/dashboard.json.
+
+## Alerting
+
+Alert name: Bookstore High HTTP 5xx Error Rate
+
+- Threshold: Greater than 5 percent
+- Pending period: 2 minutes
+- Evaluation interval: 30 seconds
+- Minimum traffic condition: Implemented
+
+Successfully demonstrated the Pending and Firing alert states
+using controlled HTTP 500 errors.
+
+Alert configuration and export are available in grafana/.
+PromQL query documentation is available in prometheus/queries.md.
+
+## Verification
+
+- Application catalogue and order endpoints verified.
+- Prometheus collected application and container metrics.
+- HTTP request and CPU usage queries verified.
+- Grafana dashboard displayed live monitoring data.
+- HTTP 5xx alert successfully reached the Firing state.
+
+## Evidence
+
+The screenshots directory contains evidence of deployment,
+application testing, monitoring, dashboarding and alerting.
+
