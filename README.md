@@ -402,3 +402,29 @@ PromQL query documentation is available in prometheus/queries.md.
 The screenshots directory contains evidence of deployment,
 application testing, monitoring, dashboarding and alerting.
 
+
+---
+
+## Submission Details
+
+- Name: Vedansh Agarwal
+- University Roll Number: 202401100300276
+- Branch and Section: CSE-AI D
+- Subject: SSED (AI316B)
+- Examination: ESE Set A
+- Questions Attempted: Q1 and Q2
+
+## Reproducing Grafana Monitoring
+
+1. Open Grafana at http://localhost:3001.
+2. Add Prometheus as a data source using
+   http://prometheus.bookstore.svc.cluster.local:9090.
+3. Save and test the data source.
+4. Import grafana/dashboard-import.json.
+5. Select the configured Prometheus data source.
+6. Configure the alert using grafana/alert-rule.md
+   and the exported grafana/alert-rules.yaml.
+7. Verify live dashboard metrics and alert evaluation.
+
+All application and monitoring URLs are local
+and require the corresponding port-forward commands.
